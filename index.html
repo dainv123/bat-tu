@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Bát Tự — lập lá số tứ trụ (BaZi): ngày giờ sinh, giờ mặt trời thật, thập thần và đại vận."
+    />
+    <meta name="theme-color" content="#0a0807" />
+    <title>Bát Tự</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Sora:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./css/app.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#form">Bỏ qua tới biểu mẫu</a>
+
+    <img
+      class="atmosphere"
+      src="./assets/atmosphere.svg"
+      alt=""
+      width="1600"
+      height="900"
+      decoding="async"
+    />
+
+    <div class="app">
+      <header class="hero shell">
+        <div class="hero-copy">
+          <p class="hero-kicker caption-3 reveal">Tứ trụ · BaZi</p>
+          <h1 class="heading-brand reveal reveal-delay-1">Bát Tự</h1>
+          <p class="body-6 reveal reveal-delay-2">
+            Lập lá số từ ngày giờ sinh — tứ trụ, thập thần cơ bản và đại vận, theo
+            <span lang="zh-Hans">shunshi-bazi-core</span>.
+          </p>
+          <div class="hero-actions reveal reveal-delay-3">
+            <a class="btn btn-primary" href="#form">Lập lá số</a>
+            <a class="btn btn-ghost" href="#about-engine">Giới thiệu trường phái</a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel shell" id="form" aria-labelledby="form-heading">
+          <div class="panel-head">
+            <h2 class="heading-5" id="form-heading">Thông tin sinh</h2>
+            <p class="body-6">
+              Nhập lịch dương. Nơi sinh tùy chọn — cần khi bật giờ mặt trời thật.
+            </p>
+          </div>
+
+          <form class="chart-form" id="chart-form" novalidate>
+            <div class="field-grid">
+              <div class="field">
+                <label for="birth-date">Ngày sinh (dương lịch)</label>
+                <input id="birth-date" name="birthDate" type="date" required value="1990-03-24" />
+              </div>
+              <div class="field">
+                <label for="birth-time">Giờ sinh</label>
+                <input id="birth-time" name="birthTime" type="time" required value="10:28" />
+              </div>
+              <div class="field">
+                <label for="gender">Giới tính (cho đại vận)</label>
+                <select id="gender" name="gender" required>
+                  <option value="1" selected>Nam</option>
+                  <option value="0">Nữ</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="birth-place">Nơi sinh (tùy chọn)</label>
+                <select id="birth-place" name="birthPlace">
+                  <option value="">Không chọn — dùng giờ đồng hồ</option>
+                  <option value="hanoi">Hà Nội</option>
+                  <option value="hcm">TP. Hồ Chí Minh</option>
+                  <option value="danang">Đà Nẵng</option>
+                  <option value="hue">Huế</option>
+                  <option value="haiphong">Hải Phòng</option>
+                  <option value="cantho">Cần Thơ</option>
+                  <option value="custom">Tọa độ tùy chỉnh…</option>
+                </select>
+              </div>
+              <div class="field field-span-2" id="custom-coords" hidden>
+                <label for="longitude">Kinh độ / Vĩ độ (đông dương, thập phân)</label>
+                <div class="field-grid">
+                  <input
+                    id="longitude"
+                    name="longitude"
+                    type="number"
+                    step="0.0001"
+                    placeholder="Kinh độ, vd. 105.8342"
+                  />
+                  <input
+                    id="latitude"
+                    name="latitude"
+                    type="number"
+                    step="0.0001"
+                    placeholder="Vĩ độ, vd. 21.0278"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="toggles">
+              <div class="toggle">
+                <div class="toggle-row">
+                  <div>
+                    <p class="toggle-title">晚子时 thuộc ngày sau</p>
+                    <p class="body-6" id="sect-hint">
+                      Bật: 23:00–23:59 lấy nhật trụ ngày hôm sau (sect&nbsp;1, khớp 问真八字).
+                      Tắt: 晚子时 vẫn thuộc ngày hiện tại (sect&nbsp;2).
+                    </p>
+                  </div>
+                  <label class="switch" aria-label="晚子时 thuộc ngày sau">
+                    <input id="sect-toggle" type="checkbox" checked />
+                    <span class="switch-ui" aria-hidden="true"></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="toggle">
+                <div class="toggle-row">
+                  <div>
+                    <p class="toggle-title">Giờ mặt trời thật</p>
+                    <p class="body-6" id="solar-hint">
+                      Bật: chỉnh phương trình thời gian theo nơi sinh (cần chọn nơi hoặc tọa độ).
+                      Tắt: dùng giờ đồng hồ — tiện đối chiếu 问真八字.
+                    </p>
+                  </div>
+                  <label class="switch" aria-label="Giờ mặt trời thật">
+                    <input id="solar-toggle" type="checkbox" />
+                    <span class="switch-ui" aria-hidden="true"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Xem tứ trụ</button>
+              <p class="form-note" id="form-status" role="status" aria-live="polite"></p>
+            </div>
+
+            <p class="error" id="form-error" hidden></p>
+
+            <aside class="engine-note" id="about-engine">
+              <p class="caption-3">Trường phái / thư viện</p>
+              <p class="body-6">
+                Tính theo <strong>shunshi-bazi-core@0.2.0</strong> (tyme4ts): năm theo
+                <strong>lập xuân</strong>, mặc định sect&nbsp;1 cho 子时. Đây là công cụ lập
+                số theo một trường phái cụ thể — không phải “đúng mọi thầy”.
+              </p>
+            </aside>
+          </form>
+        </section>
+
+        <section class="results shell" id="results" hidden aria-live="polite">
+          <div class="results-head">
+            <p class="caption-3">Kết quả</p>
+            <h2 class="heading-5" id="results-title">Tứ trụ</h2>
+            <div class="meta-strip" id="results-meta"></div>
+          </div>
+
+          <div class="pillars" id="pillars" aria-label="Bốn trụ"></div>
+
+          <section class="section" aria-labelledby="shishen-heading">
+            <div class="section-head">
+              <h3 class="heading-5" id="shishen-heading">Thập thần cơ bản</h3>
+              <p class="body-6">Chủ tinh từng trụ (日主 làm chuẩn).</p>
+            </div>
+            <ul class="shishen-list" id="shishen-list"></ul>
+          </section>
+
+          <section class="section" aria-labelledby="dayun-heading">
+            <div class="section-head">
+              <h3 class="heading-5" id="dayun-heading">Đại vận</h3>
+              <p class="body-6" id="dayun-start"></p>
+            </div>
+            <ul class="dayun-list" id="dayun-list"></ul>
+          </section>
+
+          <p class="body-6 disclaimer">
+            Chỉ hiển thị cấu trúc lá số (tứ trụ / thập thần / đại vận). Không gồm luận giải dài.
+            Đối chiếu kỹ thuật: xem <code>tests/fixtures.json</code> và
+            <code>docs/accuracy.md</code>.
+          </p>
+        </section>
+      </main>
+
+      <footer class="site-foot shell">
+        <p>
+          Bát Tự · engine <span lang="en">shunshi-bazi-core@0.2.0</span> · Cloudflare static
+        </p>
+      </footer>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,548 @@
+{
+  "engine": "shunshi-bazi-core",
+  "version": "0.2.0",
+  "generatedAt": "2026-12-08",
+  "caveat": "Most expected values are self-derived from the pinned engine (external 问真 API cache not reachable here). Only readme-gz-tst pillars + trueSolarMinutes are cross-checked against the published README. Re-validate against 问真八字 / iwzbz when network/API allows.",
+  "cases": [
+    {
+      "id": "readme-gz-tst",
+      "source": "external-readme",
+      "note": "README quickstart pillars + true solar minutes; dayun from engine 0.2.0 (README dayun sample outdated)",
+      "input": {
+        "year": 1990,
+        "month": 3,
+        "day": 24,
+        "hour": 10,
+        "minute": 28,
+        "gender": 1,
+        "city": "广州",
+        "useTrueSolarTime": true
+      },
+      "expect": {
+        "pillars": "庚午 己卯 戊子 丁巳",
+        "dayMaster": "戊",
+        "shiShen": {
+          "year": "食神",
+          "month": "劫财",
+          "day": "元男",
+          "hour": "正印"
+        },
+        "dayunPrefix": [
+          "庚辰",
+          "辛巳",
+          "壬午"
+        ],
+        "trueSolarMinutes": -33.85
+      },
+      "externalExpect": {
+        "pillars": "庚午 己卯 戊子 丁巳",
+        "trueSolarMinutes": -33.85
+      }
+    },
+    {
+      "id": "readme-gz-clock",
+      "source": "self-derived",
+      "note": "Clock-time twin of README case (问真 style: useTrueSolarTime false)",
+      "input": {
+        "year": 1990,
+        "month": 3,
+        "day": 24,
+        "hour": 10,
+        "minute": 28,
+        "gender": 1,
+        "useTrueSolarTime": false
+      },
+      "expect": {
+        "pillars": "庚午 己卯 戊子 丁巳",
+        "dayMaster": "戊",
+        "shiShen": {
+          "year": "食神",
+          "month": "劫财",
+          "day": "元男",
+          "hour": "正印"
+        },
+        "dayunPrefix": [
+          "庚辰",
+          "辛巳",
+          "壬午"
+        ]
+      }
+    },
+    {
+      "id": "lib-smoke-1990-0101",
+      "source": "self-derived",
+      "note": "Mirrors package tests/smoke.ts birth; expected values from pinned 0.2.0",
+      "input": {
+        "year": 1990,
+        "month": 1,
+        "day": 1,
+        "hour": 8,
+        "minute": 30,
+        "gender": 1,
+        "city": "广州",
+        "useTrueSolarTime": true
+      },
+      "expect": {
+        "pillars": "己巳 丙子 丙寅 壬辰",
+        "dayMaster": "丙",
+        "shiShen": {
+          "year": "伤官",
+          "month": "比肩",
+          "day": "元男",
+          "hour": "七杀"
+        },
+        "dayunPrefix": [
+          "乙亥",
+          "甲戌",
+          "癸酉"
+        ],
+        "trueSolarMinutes": -30.65
+      }
+    },
+    {
+      "id": "zi-sect1-2330",
+      "source": "self-derived",
+      "note": "23:xx late 子时 with sect 1 (day advances)",
+      "input": {
+        "year": 2025,
+        "month": 1,
+        "day": 15,
+        "hour": 23,
+        "minute": 30,
+        "gender": 0,
+        "useTrueSolarTime": false,
+        "sect": 1
+      },
+      "expect": {
+        "pillars": "甲辰 丁丑 乙酉 丙子",
+        "dayMaster": "乙",
+        "shiShen": {
+          "year": "劫财",
+          "month": "食神",
+          "day": "元女",
+          "hour": "伤官"
+        },
+        "dayunPrefix": [
+          "丙子",
+          "乙亥",
+          "甲戌"
+        ]
+      }
+    },
+    {
+      "id": "zi-sect2-2330",
+      "source": "self-derived",
+      "note": "Same 23:xx birth with sect 2 (day stays)",
+      "input": {
+        "year": 2025,
+        "month": 1,
+        "day": 15,
+        "hour": 23,
+        "minute": 30,
+        "gender": 0,
+        "useTrueSolarTime": false,
+        "sect": 2
+      },
+      "expect": {
+        "pillars": "甲辰 丁丑 甲申 丙子",
+        "dayMaster": "甲",
+        "shiShen": {
+          "year": "比肩",
+          "month": "伤官",
+          "day": "元女",
+          "hour": "食神"
+        },
+        "dayunPrefix": [
+          "丙子",
+          "乙亥",
+          "甲戌"
+        ]
+      }
+    },
+    {
+      "id": "zi-2348",
+      "source": "self-derived",
+      "note": "23:48 edge near midnight",
+      "input": {
+        "year": 1992,
+        "month": 8,
+        "day": 8,
+        "hour": 23,
+        "minute": 48,
+        "gender": 1,
+        "useTrueSolarTime": false,
+        "sect": 1
+      },
+      "expect": {
+        "pillars": "壬申 戊申 丁巳 庚子",
+        "dayMaster": "丁",
+        "shiShen": {
+          "year": "正官",
+          "month": "伤官",
+          "day": "元男",
+          "hour": "正财"
+        },
+        "dayunPrefix": [
+          "己酉",
+          "庚戌",
+          "辛亥"
+        ]
+      }
+    },
+    {
+      "id": "midnight-0005",
+      "source": "self-derived",
+      "note": "Early 子时 after midnight",
+      "input": {
+        "year": 1988,
+        "month": 6,
+        "day": 15,
+        "hour": 0,
+        "minute": 5,
+        "gender": 0,
+        "useTrueSolarTime": false
+      },
+      "expect": {
+        "pillars": "戊辰 戊午 辛丑 戊子",
+        "dayMaster": "辛",
+        "shiShen": {
+          "year": "正印",
+          "month": "正印",
+          "day": "元女",
+          "hour": "正印"
+        },
+        "dayunPrefix": [
+          "丁巳",
+          "丙辰",
+          "乙卯"
+        ]
+      }
+    },
+    {
+      "id": "pre-lipxuan-2000",
+      "source": "self-derived",
+      "note": "Before 立春 2000 — year pillar still 己卯",
+      "input": {
+        "year": 2000,
+        "month": 1,
+        "day": 20,
+        "hour": 12,
+        "minute": 0,
+        "gender": 1,
+        "useTrueSolarTime": false
+      },
+      "expect": {
+        "pillars": "己卯 丁丑 丁丑 丙午",
+        "dayMaster": "丁",
+        "shiShen": {
+          "year": "食神",
+          "month": "比肩",
+          "day": "元男",
+          "hour": "劫财"
+        },
+        "dayunPrefix": [
+          "丙子",
+          "乙亥",
+          "甲戌"
+        ]
+      }
+    },
+    {
+      "id": "post-lipxuan-2000",
+      "source": "self-derived",
+      "note": "After 立春 2000 — year pillar 庚辰",
+      "input": {
+        "year": 2000,
+        "month": 2,
+        "day": 10,
+        "hour": 12,
+        "minute": 0,
+        "gender": 1,
+        "useTrueSolarTime": false
+      },
+      "expect": {
+        "pillars": "庚辰 戊寅 戊戌 戊午",
+        "dayMaster": "戊",
+        "shiShen": {
+          "year": "食神",
+          "month": "比肩",
+          "day": "元男",
+          "hour": "比肩"
+        },
+        "dayunPrefix": [
+          "己卯",
+          "庚辰",
+          "辛巳"
+        ]
+      }
+    },
+    {
+      "id": "lipxuan-2012",
+      "source": "self-derived",
+      "note": "Near 立春 2012 morning",
+      "input": {
+        "year": 2012,
+        "month": 2,
+        "day": 4,
+        "hour": 6,
+        "minute": 0,
+        "gender": 0,
+        "useTrueSolarTime": false
+      },
+      "expect": {
+        "pillars": "辛卯 辛丑 乙未 己卯",
+        "dayMaster": "乙",
+        "shiShen": {
+          "year": "七杀",
+          "month": "七杀",
+          "day": "元女",
+          "hour": "偏财"
+        },
+        "dayunPrefix": [
+          "壬寅",
+          "癸卯",
+          "甲辰"
+        ]
+      }
+    },
+    {
+      "id": "lipxuan-2012-eve",
+      "source": "self-derived",
+      "note": "Day before 立春 2012",
+      "input": {
+        "year": 2012,
+        "month": 2,
+        "day": 3,
+        "hour": 18,
+        "minute": 0,
+        "gender": 0,
+        "useTrueSolarTime": false
+      },
+      "expect": {
+        "pillars": "辛卯 辛丑 甲午 癸酉",
+        "dayMaster": "甲",
+        "shiShen": {
+          "year": "正官",
+          "month": "正官",
+          "day": "元女",
+          "hour": "正印"
+        },
+        "dayunPrefix": [
+          "壬寅",
+          "癸卯",
+          "甲辰"
+        ]
+      }
+    },
+    {
+      "id": "hanoi-tst",
+      "source": "self-derived",
+      "note": "Hà Nội (河内) with true solar",
+      "input": {
+        "year": 1995,
+        "month": 9,
+        "day": 12,
+        "hour": 14,
+        "minute": 20,
+        "gender": 1,
+        "city": "河内",
+        "useTrueSolarTime": true
+      },
+      "expect": {
+        "pillars": "乙亥 乙酉 丙午 乙未",
+        "dayMaster": "丙",
+        "shiShen": {
+          "year": "正印",
+          "month": "正印",
+          "day": "元男",
+          "hour": "正印"
+        },
+        "dayunPrefix": [
+          "甲申",
+          "癸未",
+          "壬午"
+        ],
+        "trueSolarMinutes": 7.72
+      }
+    },
+    {
+      "id": "hcm-tst",
+      "source": "self-derived",
+      "note": "TP.HCM (胡志明市) with true solar",
+      "input": {
+        "year": 1985,
+        "month": 4,
+        "day": 30,
+        "hour": 9,
+        "minute": 0,
+        "gender": 0,
+        "city": "胡志明市",
+        "useTrueSolarTime": true
+      },
+      "expect": {
+        "pillars": "乙丑 庚辰 己亥 己巳",
+        "dayMaster": "己",
+        "shiShen": {
+          "year": "七杀",
+          "month": "伤官",
+          "day": "元女",
+          "hour": "比肩"
+        },
+        "dayunPrefix": [
+          "辛巳",
+          "壬午",
+          "癸未"
+        ],
+        "trueSolarMinutes": 9.3
+      }
+    },
+    {
+      "id": "hanoi-clock",
+      "source": "self-derived",
+      "note": "Same Hà Nội birth on clock time (coords present but TST off)",
+      "input": {
+        "year": 1995,
+        "month": 9,
+        "day": 12,
+        "hour": 14,
+        "minute": 20,
+        "gender": 1,
+        "longitude": 105.8342,
+        "latitude": 21.0278,
+        "useTrueSolarTime": false
+      },
+      "expect": {
+        "pillars": "乙亥 乙酉 丙午 乙未",
+        "dayMaster": "丙",
+        "shiShen": {
+          "year": "正印",
+          "month": "正印",
+          "day": "元男",
+          "hour": "正印"
+        },
+        "dayunPrefix": [
+          "甲申",
+          "癸未",
+          "壬午"
+        ]
+      }
+    },
+    {
+      "id": "tet-window-2024-zi",
+      "source": "self-derived",
+      "note": "Tết 2024 window + late 子时 sect1",
+      "input": {
+        "year": 2024,
+        "month": 2,
+        "day": 9,
+        "hour": 23,
+        "minute": 15,
+        "gender": 1,
+        "useTrueSolarTime": false,
+        "sect": 1
+      },
+      "expect": {
+        "pillars": "甲辰 丙寅 甲辰 甲子",
+        "dayMaster": "甲",
+        "shiShen": {
+          "year": "比肩",
+          "month": "食神",
+          "day": "元男",
+          "hour": "比肩"
+        },
+        "dayunPrefix": [
+          "丁卯",
+          "戊辰",
+          "己巳"
+        ]
+      }
+    },
+    {
+      "id": "tet-window-2024-day",
+      "source": "self-derived",
+      "note": "Tết 2024 daytime",
+      "input": {
+        "year": 2024,
+        "month": 2,
+        "day": 10,
+        "hour": 10,
+        "minute": 0,
+        "gender": 1,
+        "useTrueSolarTime": false
+      },
+      "expect": {
+        "pillars": "甲辰 丙寅 甲辰 己巳",
+        "dayMaster": "甲",
+        "shiShen": {
+          "year": "比肩",
+          "month": "食神",
+          "day": "元男",
+          "hour": "正财"
+        },
+        "dayunPrefix": [
+          "丁卯",
+          "戊辰",
+          "己巳"
+        ]
+      }
+    },
+    {
+      "id": "female-dayun",
+      "source": "self-derived",
+      "note": "Female chart for 大运 direction",
+      "input": {
+        "year": 1978,
+        "month": 11,
+        "day": 22,
+        "hour": 7,
+        "minute": 40,
+        "gender": 0,
+        "useTrueSolarTime": false
+      },
+      "expect": {
+        "pillars": "戊午 癸亥 戊子 丙辰",
+        "dayMaster": "戊",
+        "shiShen": {
+          "year": "比肩",
+          "month": "正财",
+          "day": "元女",
+          "hour": "偏印"
+        },
+        "dayunPrefix": [
+          "壬戌",
+          "辛酉",
+          "庚申"
+        ]
+      }
+    },
+    {
+      "id": "hour-boundary-0500",
+      "source": "self-derived",
+      "note": "辰时 start boundary 05:00",
+      "input": {
+        "year": 2001,
+        "month": 7,
+        "day": 7,
+        "hour": 5,
+        "minute": 0,
+        "gender": 1,
+        "useTrueSolarTime": false
+      },
+      "expect": {
+        "pillars": "辛巳 甲午 辛未 辛卯",
+        "dayMaster": "辛",
+        "shiShen": {
+          "year": "比肩",
+          "month": "正财",
+          "day": "元男",
+          "hour": "比肩"
+        },
+        "dayunPrefix": [
+          "癸巳",
+          "壬辰",
+          "辛卯"
+        ]
+      }
+    }
+  ]
+}
