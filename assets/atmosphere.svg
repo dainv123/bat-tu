@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
+  <defs>
+    <radialGradient id="glow" cx="72%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#c45c4a" stop-opacity="0.42"/>
+      <stop offset="45%" stop-color="#8b4a2f" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#120e0c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="amber" cx="18%" cy="78%" r="48%">
+      <stop offset="0%" stop-color="#d4a574" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#120e0c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1410" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0a0807" stop-opacity="0.85"/>
+    </linearGradient>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="#120e0c"/>
+  <ellipse cx="1180" cy="220" rx="420" ry="300" fill="url(#glow)" filter="url(#soft)"/>
+  <ellipse cx="280" cy="720" rx="480" ry="320" fill="url(#amber)" filter="url(#soft)"/>
+  <g opacity="0.22" stroke="#d4a574" stroke-width="2" fill="none">
+    <path d="M180 760 V280 h70 v480"/>
+    <path d="M320 760 V220 h70 v540"/>
+    <path d="M460 760 V340 h70 v420"/>
+    <path d="M1100 760 V300 h70 v460"/>
+    <path d="M1240 760 V180 h70 v580"/>
+    <path d="M1380 760 V360 h70 v400"/>
+  </g>
+  <rect width="1600" height="900" fill="url(#veil)"/>
+</svg>

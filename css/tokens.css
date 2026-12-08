@@ -1,0 +1,113 @@
+/*
+ * Design tokens — Bát Tự
+ * Guidance: landing-page-design (type/space/radius/motion) + baseline-ui
+ * (compositor motion, prefers-reduced-motion, tabular-nums, h-dvh)
+ * Distinct from Lịch Việt: lacquer night + bronze/vermillion, serif brand.
+ */
+
+:root {
+  /* Color — lacquer night, bronze, vermillion (not purple / cream / teal) */
+  --color-ink-0: #0a0807;
+  --color-ink-1: #120e0c;
+  --color-ink-2: #1c1612;
+  --color-ink-3: #2a221c;
+  --color-ink-4: #3b3028;
+  --color-line: rgba(232, 220, 204, 0.1);
+  --color-line-strong: rgba(232, 220, 204, 0.18);
+  --color-text: #f3ebe1;
+  --color-text-muted: #b5a698;
+  --color-text-faint: #7d7166;
+  --color-accent: #d4a574;
+  --color-accent-2: #e8c9a0;
+  --color-accent-deep: #8b5a2b;
+  --color-seal: #c45c4a;
+  --color-seal-soft: rgba(196, 92, 74, 0.18);
+  --color-wood: #6f8f5b;
+  --color-fire: #c45c4a;
+  --color-earth: #c4a35a;
+  --color-metal: #c9c2b4;
+  --color-water: #6a8ca8;
+  --color-surface-glass: rgba(22, 17, 14, 0.72);
+  --color-surface-panel: rgba(26, 20, 16, 0.9);
+  --gradient-brand: linear-gradient(105deg, #f3ebe1 8%, #d4a574 48%, #c45c4a 100%);
+  --gradient-hero: radial-gradient(ellipse 70% 55% at 78% 18%, rgba(196, 92, 74, 0.28), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 12% 88%, rgba(212, 165, 116, 0.18), transparent 55%),
+    linear-gradient(165deg, #1a1410 0%, #0a0807 55%, #120e0c 100%);
+
+  /* Typography — expressive serif brand + geometric sans body */
+  --font-display: "Fraunces", "Palatino Linotype", serif;
+  --font-sans: "Sora", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", ui-monospace, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+
+  --leading-xs: 1rem;
+  --leading-sm: 1.25rem;
+  --leading-base: 1.5rem;
+  --leading-lg: 1.75rem;
+  --leading-xl: 1.75rem;
+  --leading-2xl: 2rem;
+  --leading-3xl: 2.25rem;
+  --leading-4xl: 2.5rem;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Spacing */
+  --space-0: 0;
+  --space-25: 0.125rem;
+  --space-50: 0.25rem;
+  --space-75: 0.5rem;
+  --space-100: 0.75rem;
+  --space-200: 1rem;
+  --space-300: 1.5rem;
+  --space-400: 2rem;
+  --space-500: 2.5rem;
+  --space-600: 3rem;
+  --space-700: 4rem;
+  --space-800: 5rem;
+
+  /* Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-mid: 300ms;
+  --duration-layout: 500ms;
+  --duration-reveal: 700ms;
+
+  --z-base: 0;
+  --z-raised: 10;
+  --z-nav: 20;
+  --z-sheet: 30;
+  --z-overlay: 40;
+
+  --shell-max: 1080px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-mid: 1ms;
+    --duration-layout: 1ms;
+    --duration-reveal: 1ms;
+  }
+}
